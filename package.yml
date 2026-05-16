@@ -1,0 +1,9 @@
+package: cloud.lazycat.app.nowledge-mem
+version: 0.8.3
+name: Nowledge Mem
+description: Personal memory and context management system (self-hosted)
+author: https://github.com/iknowu10
+locales:
+  zh:
+    name: Nowledge Mem
+    description: 个人记忆与上下文管理系统(自托管)

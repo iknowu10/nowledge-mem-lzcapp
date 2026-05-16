@@ -1,0 +1,27 @@
+application:
+  subdomain: nowledge
+  public_path:
+    - /
+  routes:
+    - /=http://caddy:80
+services:
+  nowledge-mem:
+    image: registry.lazycat.cloud/iknowu/iknowu10/nowledge-mem:eef565ce43ff7676
+    environment:
+      - HOME=/lzcapp/var/data-dir
+    binds:
+      - /lzcapp/var/data-dir:/lzcapp/var/data-dir
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - '-fsS'
+        - http://127.0.0.1:14242/openapi.json
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 60s
+  caddy:
+    image: registry.lazycat.cloud/iknowu/iknowu10/nowledge-mem-caddy:231126a2a2fc3dda
+    depends_on:
+      - nowledge-mem

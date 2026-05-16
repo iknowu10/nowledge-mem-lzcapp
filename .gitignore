@@ -1,0 +1,14 @@
+# Upstream binary (large, fetched separately)
+nowledge-mem.deb
+
+# Build artifacts
+*.lpk
+
+# Backup files
+*.bak
+
+# Per-installation backups (contain private DB / license / agent state)
+backups/nmem-backup-*.tar.gz
+
+# OS
+.DS_Store

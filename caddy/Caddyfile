@@ -1,0 +1,12 @@
+:80 {
+    @root path /
+    redir @root /app 302
+
+    # SPA's "Access Anywhere" remote mode prefixes paths with /remote-api/.
+    # Strip it before forwarding to the headless backend.
+    handle_path /remote-api/* {
+        reverse_proxy nowledge-mem:14242
+    }
+
+    reverse_proxy nowledge-mem:14242
+}
